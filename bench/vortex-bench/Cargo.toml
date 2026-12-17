@@ -1,0 +1,27 @@
+[package]
+name = "vortex-track-b-bench"
+version = "0.1.0"
+edition = "2024"
+build = "build.rs"
+
+[profile.release]
+debug = false
+
+[dependencies]
+anyhow = "1"
+arrow-array = "=60.2.0"
+arrow-buffer = "=60.2.0"
+arrow-data = "=60.2.0"
+arrow-schema = "=60.2.0"
+clap = { version = "4.5", features = ["derive"] }
+futures = "0.3.31"
+hdrhistogram = "7"
+libc = "0.2"
+object_store = { version = "=0.14.2", features = ["aws"] }
+parquet = { version = "=60.2.0", features = ["arrow", "zstd"] }
+rand = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1.52", features = ["full"] }
+vortex = { git = "https://github.com/vortex-data/vortex.git", tag = "0.97.0", features = ["files", "tokio", "object_store", "zstd"] }

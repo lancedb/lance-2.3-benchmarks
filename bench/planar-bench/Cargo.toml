@@ -1,0 +1,32 @@
+[package]
+name = "planar-bench"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+pre-planar = []
+
+[dependencies]
+anyhow = "1"
+arrow-array = "=59.3.3"
+arrow-buffer = "=59.3.3"
+arrow-schema = "=59.3.3"
+arrow-select = "=59.3.3"
+arrow-ipc = "=59.3.3"
+bytes = "1"
+futures = "0.3"
+libc = "0.2"
+log = "0.4"
+lance-core = { git = "https://github.com/lance-format/lance.git", tag = "v16.0.0-rc.1" }
+lance-arrow = { git = "https://github.com/lance-format/lance.git", tag = "v16.0.0-rc.1" }
+lance-encoding = { git = "https://github.com/lance-format/lance.git", tag = "v16.0.0-rc.1" }
+lance-file = { git = "https://github.com/lance-format/lance.git", tag = "v16.0.0-rc.1" }
+lance-io = { git = "https://github.com/lance-format/lance.git", tag = "v16.0.0-rc.1", default-features = false, features = ["aws"] }
+object_store = { version = "=0.14.3", features = ["aws"] }
+parquet = { version = "=59.3.3", features = ["async", "zstd", "snap"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+
+[profile.release]
+debug = false

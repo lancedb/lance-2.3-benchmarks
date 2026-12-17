@@ -1,0 +1,133 @@
+<svg viewBox="0 0 728 348" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1.5 1.8 L 8 5 L 1.5 8.2" fill="none" stroke="#6E6880" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1.5 1.8 L 8 5 L 1.5 8.2" fill="none" stroke="#625EFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- Title only (subheader moved to caption) -->
+  <text x="20" y="27" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0E0C14">FullZip Tail Clustering: One S3 GET per Image (LAION-100K Inline JPEGs)</text>
+
+  <!-- Column headers -->
+  <text x="20" y="50" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="600" fill="#8A8499" letter-spacing="0.06em">PHYSICAL FILE LAYOUT ON S3</text>
+  <text x="412" y="50" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="600" fill="#8A8499" letter-spacing="0.06em">S3 RANDOM READ PATH (SINGLE IMAGE)</text>
+
+  <!-- ==================== TOP BAND: LANCE 2.2 ==================== -->
+  <text x="20" y="74" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600" fill="#4A4459">Lance 2.2</text>
+  <text x="86" y="74" font-size="10.6" fill="#8A8499">Indices scattered inside each page</text>
+  <text x="708" y="74" text-anchor="end" font-size="11.5" font-weight="600" fill="#4A4459">182.4 ms · 1.90 GETs / img</text>
+
+  <!-- Left: Scattered file layout (x=20..388) -->
+  <rect x="20" y="86" width="368" height="62" rx="6" fill="#FAF9FC" stroke="rgba(14,12,20,0.12)" stroke-width="0.95" />
+  <!-- Page 0 + Idx 0 -->
+  <rect x="28" y="96" width="70" height="32" rx="3.5" fill="#ECEAF5" stroke="#8A8499" stroke-width="0.85" />
+  <text x="63" y="116" text-anchor="middle" font-size="9.8" font-weight="500" fill="#0E0C14">Page 0</text>
+  <rect x="100" y="96" width="26" height="32" rx="3.5" fill="#D5D0E4" stroke="#6E6880" stroke-width="0.9" />
+  <text x="113" y="115.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#4A4459">Idx</text>
+
+  <!-- Page 1 + Idx 1 -->
+  <rect x="132" y="96" width="70" height="32" rx="3.5" fill="#ECEAF5" stroke="#8A8499" stroke-width="0.85" />
+  <text x="167" y="116" text-anchor="middle" font-size="9.8" font-weight="500" fill="#0E0C14">Page 1</text>
+  <rect x="204" y="96" width="26" height="32" rx="3.5" fill="#D5D0E4" stroke="#6E6880" stroke-width="0.9" />
+  <text x="217" y="115.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#4A4459">Idx</text>
+
+  <!-- Page 2 + Idx 2 -->
+  <rect x="236" y="96" width="70" height="32" rx="3.5" fill="#ECEAF5" stroke="#8A8499" stroke-width="0.85" />
+  <text x="271" y="116" text-anchor="middle" font-size="9.8" font-weight="500" fill="#0E0C14">Page 2</text>
+  <rect x="308" y="96" width="26" height="32" rx="3.5" fill="#D5D0E4" stroke="#6E6880" stroke-width="0.9" />
+  <text x="321" y="115.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#4A4459">Idx</text>
+
+  <text x="342" y="116" font-size="11.5" font-weight="600" fill="#8A8499">…</text>
+  <rect x="358" y="96" width="22" height="32" rx="3.5" fill="#F1EFF6" stroke="#A39DB2" stroke-width="0.85" />
+  <text x="369" y="115.5" text-anchor="middle" font-size="8.5" fill="#6E6880">Ftr</text>
+
+  <text x="204" y="141" text-anchor="middle" font-size="9.4" fill="#8A8499">Non-contiguous indices cannot be prefetched in one footer read</text>
+
+  <!-- Right: 2 sequential S3 GETs (x=412..708) -->
+  <rect x="412" y="86" width="296" height="62" rx="6" fill="#FAF9FC" stroke="rgba(14,12,20,0.12)" stroke-width="0.95" />
+
+  <!-- Step 1 -->
+  <rect x="422" y="96" width="120" height="32" rx="4" fill="#ECEAF5" stroke="#8A8499" stroke-width="0.9" />
+  <text x="482" y="110" text-anchor="middle" font-size="9.8" font-weight="600" fill="#0E0C14">1. GET rep-index</text>
+  <text x="482" y="123" text-anchor="middle" font-size="8.8" fill="#6E6880">~1 S3 RTT (cold page)</text>
+
+  <line x1="544" y1="112" x2="572" y2="112" stroke="#6E6880" stroke-width="1.35" marker-end="url(#arrSlate)" />
+
+  <!-- Step 2 -->
+  <rect x="576" y="96" width="122" height="32" rx="4" fill="#ECEAF5" stroke="#8A8499" stroke-width="0.9" />
+  <text x="637" y="110" text-anchor="middle" font-size="9.8" font-weight="600" fill="#0E0C14">2. GET JPEG bytes</text>
+  <text x="637" y="123" text-anchor="middle" font-size="8.8" fill="#6E6880">2nd sequential S3 RTT</text>
+
+  <text x="560" y="141" text-anchor="middle" font-size="9.4" fill="#6E6880">Serialized round trips dominate cloud random-read latency</text>
+
+  <!-- Divider -->
+  <line x1="20" y1="166" x2="708" y2="166" stroke="rgba(14,12,20,0.09)" stroke-width="1" />
+
+  <!-- ==================== BOTTOM BAND: LANCE 2.3 ==================== -->
+  <text x="20" y="192" font-family="Space Grotesk, sans-serif" font-size="12.2" font-weight="700" fill="#625EFF">Lance 2.3</text>
+  <text x="86" y="192" font-size="10.6" fill="#4A4459">Repetition indices clustered at the file tail</text>
+  <text x="708" y="192" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#625EFF">91.7 ms · 1.00 GET / img · 1.99× faster</text>
+
+  <!-- Left: Tail-clustered file layout (x=20..388) -->
+  <rect x="20" y="204" width="368" height="72" rx="6" fill="#FFFFFF" stroke="rgba(98,94,255,0.34)" stroke-width="1.05" />
+
+  <!-- Contiguous data pages -->
+  <rect x="28" y="214" width="66" height="32" rx="3.5" fill="#F2F0FA" stroke="rgba(98,94,255,0.38)" stroke-width="0.9" />
+  <text x="61" y="234" text-anchor="middle" font-size="9.8" font-weight="500" fill="#0E0C14">Page 0</text>
+  <rect x="97" y="214" width="66" height="32" rx="3.5" fill="#F2F0FA" stroke="rgba(98,94,255,0.38)" stroke-width="0.9" />
+  <text x="130" y="234" text-anchor="middle" font-size="9.8" font-weight="500" fill="#0E0C14">Page 1</text>
+  <rect x="166" y="214" width="66" height="32" rx="3.5" fill="#F2F0FA" stroke="rgba(98,94,255,0.38)" stroke-width="0.9" />
+  <text x="199" y="234" text-anchor="middle" font-size="9.8" font-weight="500" fill="#0E0C14">Page 2</text>
+
+  <text x="240" y="234" font-size="11.5" font-weight="600" fill="#8A8499">…</text>
+
+  <!-- Highlighted Tail Index Cluster + Footer -->
+  <rect x="256" y="214" width="98" height="32" rx="4" fill="rgba(98,94,255,0.16)" stroke="#625EFF" stroke-width="1.35" />
+  <text x="305" y="228" text-anchor="middle" font-size="9.5" font-weight="700" fill="#625EFF">Idx 0 | 1 | 2 …</text>
+  <text x="305" y="241" text-anchor="middle" font-size="8.6" font-weight="600" fill="#3936B4">Tail Cluster</text>
+
+  <rect x="357" y="214" width="23" height="32" rx="3.5" fill="rgba(98,94,255,0.08)" stroke="#625EFF" stroke-width="0.95" />
+  <text x="368.5" y="233.5" text-anchor="middle" font-size="8.5" font-weight="600" fill="#625EFF">Ftr</text>
+
+  <!-- Coalesced prefetch bracket under Tail Cluster + Footer -->
+  <path d="M 258 251 L 258 256 L 378 256 L 378 251" fill="none" stroke="#625EFF" stroke-width="1.15" />
+  <text x="318" y="268" text-anchor="middle" font-size="9.2" font-weight="600" fill="#625EFF">Prefetched once &amp; cached</text>
+  <text x="132" y="268" text-anchor="middle" font-size="9.2" fill="#6E6880">Contiguous JPEG data pages</text>
+
+  <!-- Right: Single S3 GET path (x=412..708) -->
+  <rect x="412" y="204" width="296" height="72" rx="6" fill="rgba(98,94,255,0.035)" stroke="rgba(98,94,255,0.34)" stroke-width="1.05" />
+
+  <!-- Cache hit box -->
+  <rect x="422" y="214" width="114" height="32" rx="4" fill="#FFFFFF" stroke="rgba(98,94,255,0.45)" stroke-width="1.0" stroke-dasharray="3.5 2" />
+  <text x="479" y="228" text-anchor="middle" font-size="9.6" font-weight="600" fill="#625EFF">Index cache hit</text>
+  <text x="479" y="241" text-anchor="middle" font-size="8.6" fill="#6E6880">0 S3 GETs (in RAM)</text>
+
+  <line x1="538" y1="230" x2="564" y2="230" stroke="#625EFF" stroke-width="1.5" marker-end="url(#arrPurple)" />
+
+  <!-- Single GET box -->
+  <rect x="568" y="214" width="130" height="32" rx="4" fill="rgba(98,94,255,0.16)" stroke="#625EFF" stroke-width="1.35" />
+  <text x="633" y="228" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0E0C14">1. GET JPEG bytes</text>
+  <text x="633" y="241" text-anchor="middle" font-size="8.8" font-weight="600" fill="#625EFF">Single S3 round trip</text>
+
+  <text x="560" y="266" text-anchor="middle" font-size="9.8" font-weight="600" fill="#625EFF">One S3 GET per image once indices are cached</text>
+
+  <!-- ==================== EMPIRICAL SUMMARY STRIP ==================== -->
+  <rect x="20" y="292" width="688" height="42" rx="6" fill="#F6F5FA" stroke="rgba(14,12,20,0.08)" stroke-width="0.85" />
+  <text x="36" y="310" font-family="Space Grotesk, sans-serif" font-size="10.2" font-weight="700" fill="#0E0C14">LAION-100K S3 RESULTS</text>
+  <text x="36" y="325" font-size="9.6" fill="#6E6880">Measured on AWS S3 (m8g.xlarge, us-west-2)</text>
+
+  <line x1="244" y1="300" x2="244" y2="326" stroke="rgba(14,12,20,0.10)" stroke-width="0.9" />
+  <text x="258" y="310" font-size="9.8" fill="#6E6880">Single image (k=1)</text>
+  <text x="258" y="325" font-family="Space Grotesk, sans-serif" font-size="11.0" font-weight="700" fill="#625EFF">182.4 → 91.7 ms (1.99×)</text>
+
+  <line x1="428" y1="300" x2="428" y2="326" stroke="rgba(14,12,20,0.10)" stroke-width="0.9" />
+  <text x="442" y="310" font-size="9.8" fill="#6E6880">C=32 steady-state</text>
+  <text x="442" y="325" font-family="Space Grotesk, sans-serif" font-size="11.0" font-weight="700" fill="#0E0C14">154 batches/s</text>
+
+  <line x1="578" y1="300" x2="578" y2="326" stroke="rgba(14,12,20,0.10)" stroke-width="0.9" />
+  <text x="592" y="310" font-size="9.8" fill="#6E6880">GETs / image</text>
+  <text x="592" y="325" font-family="Space Grotesk, sans-serif" font-size="10.8" font-weight="700" fill="#0E0C14">1.90 → 1.00</text>
+</svg>

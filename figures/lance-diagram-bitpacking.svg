@@ -1,0 +1,81 @@
+<svg viewBox="0 0 728 308" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="padHatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#F6F5F9" />
+      <line x1="0" y1="0" x2="0" y2="7" stroke="rgba(138,132,153,0.30)" stroke-width="1.7" />
+    </pattern>
+  </defs>
+
+  <!-- Title only (subheader moved to caption) -->
+  <text x="20" y="27" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0E0C14">Fixed-Stride Token Bitpacking (FineWeb o200k_base · 2,048 Tokens / Row)</text>
+
+  <!-- ==================== SECTION A: PER TOKEN ==================== -->
+  <text x="20" y="52" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="600" fill="#8A8499" letter-spacing="0.06em">PER TOKEN BIT WIDTH</text>
+
+  <!-- Hero equation card on top-right -->
+  <rect x="448" y="46" width="260" height="70" rx="7" fill="rgba(98,94,255,0.06)" stroke="rgba(98,94,255,0.32)" stroke-width="1.05" />
+  <text x="578" y="74" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15.5" font-weight="700" fill="#0E0C14">32 bits → <tspan fill="#625EFF">18 bits</tspan></text>
+  <text x="578" y="95" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" fill="#625EFF">= 43.75% storage saved</text>
+  <text x="578" y="109" text-anchor="middle" font-size="9.6" fill="#6E6880">1.78× higher token density · zero entropy decode</text>
+
+  <!-- 32-bit slot: x=20..340 (320px = 10px/bit). 18 used = 180px, 14 zero = 140px -->
+  <rect x="20" y="60" width="180" height="30" rx="4" fill="#ECEAF5" stroke="#8A8499" stroke-width="0.95" />
+  <text x="110" y="79" text-anchor="middle" font-size="10.8" font-weight="600" fill="#0E0C14">18 payload bits</text>
+  <rect x="200" y="60" width="140" height="30" rx="4" fill="url(#padHatch)" stroke="#8A8499" stroke-width="0.95" stroke-dasharray="3.5 2.5" />
+  <text x="270" y="79" text-anchor="middle" font-size="10.3" fill="#4A4459">14 zero bits wasted</text>
+  <text x="352" y="79" font-size="11" font-weight="600" fill="#4A4459">Lance 2.2</text>
+
+  <!-- 18-bit packed slot: x=20..200 (180px) -->
+  <rect x="20" y="98" width="180" height="30" rx="4" fill="rgba(98,94,255,0.14)" stroke="#625EFF" stroke-width="1.35" />
+  <text x="110" y="117" text-anchor="middle" font-size="10.8" font-weight="700" fill="#625EFF">18 packed bits (0 wasted)</text>
+  <text x="212" y="117" font-size="11.2" font-weight="700" fill="#625EFF">Lance 2.3 Default</text>
+
+  <!-- Divider -->
+  <line x1="20" y1="146" x2="708" y2="146" stroke="rgba(14,12,20,0.09)" stroke-width="1" />
+
+  <!-- ==================== SECTION B: CONSTANT-STRIDE PAGE LAYOUT ==================== -->
+  <text x="20" y="168" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="600" fill="#8A8499" letter-spacing="0.06em">PAGE LAYOUT · CONSTANT-STRIDE O(1) DIRECT ADDRESSING (FIRST 3 ROWS)</text>
+
+  <!-- Lance 2.2 rows: 3 x 156px + 2x4px gap = 476px (x=20..496) -->
+  <rect x="20" y="180" width="156" height="44" rx="5" fill="#ECEAF5" stroke="#8A8499" stroke-width="0.95" />
+  <text x="98" y="199" text-anchor="middle" font-size="11" font-weight="600" fill="#0E0C14">Row 0</text>
+  <text x="98" y="215" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.6" fill="#4A4459">8,192 B</text>
+
+  <rect x="180" y="180" width="156" height="44" rx="5" fill="#ECEAF5" stroke="#8A8499" stroke-width="0.95" />
+  <text x="258" y="199" text-anchor="middle" font-size="11" font-weight="600" fill="#0E0C14">Row 1</text>
+  <text x="258" y="215" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.6" fill="#4A4459">8,192 B</text>
+
+  <rect x="340" y="180" width="156" height="44" rx="5" fill="#ECEAF5" stroke="#8A8499" stroke-width="0.95" />
+  <text x="418" y="199" text-anchor="middle" font-size="11" font-weight="600" fill="#0E0C14">Row 2</text>
+  <text x="418" y="215" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.6" fill="#4A4459">8,192 B</text>
+
+  <text x="506" y="206" font-size="14" font-weight="600" fill="#8A8499">…</text>
+
+  <!-- Right formula for 2.2 -->
+  <text x="530" y="198" font-family="IBM Plex Mono, monospace" font-size="10.6" fill="#4A4459">offset(i) = i × 8,192 B</text>
+  <text x="530" y="216" font-size="10.8" font-weight="600" fill="#6E6880">1,074 MB total column</text>
+
+  <!-- Lance 2.3 rows: exact 18/32 of 156px = 87.75px! 3 x 87.75 + 2x4 = 271.25px (x=20..291.25) -->
+  <rect x="20" y="238" width="87.8" height="44" rx="5" fill="rgba(98,94,255,0.14)" stroke="#625EFF" stroke-width="1.35" />
+  <text x="63.9" y="257" text-anchor="middle" font-size="11" font-weight="700" fill="#0E0C14">Row 0</text>
+  <text x="63.9" y="273" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.6" font-weight="600" fill="#625EFF">4,608 B</text>
+
+  <rect x="111.8" y="238" width="87.8" height="44" rx="5" fill="rgba(98,94,255,0.14)" stroke="#625EFF" stroke-width="1.35" />
+  <text x="155.7" y="257" text-anchor="middle" font-size="11" font-weight="700" fill="#0E0C14">Row 1</text>
+  <text x="155.7" y="273" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.6" font-weight="600" fill="#625EFF">4,608 B</text>
+
+  <rect x="203.6" y="238" width="87.8" height="44" rx="5" fill="rgba(98,94,255,0.14)" stroke="#625EFF" stroke-width="1.35" />
+  <text x="247.5" y="257" text-anchor="middle" font-size="11" font-weight="700" fill="#0E0C14">Row 2</text>
+  <text x="247.5" y="273" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.6" font-weight="600" fill="#625EFF">4,608 B</text>
+
+  <!-- Exact saved space block (x=296..496 = 200px) -->
+  <rect x="296" y="238" width="200" height="44" rx="5" fill="rgba(98,94,255,0.03)" stroke="rgba(98,94,255,0.34)" stroke-width="1.0" stroke-dasharray="4 3" />
+  <text x="396" y="257" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#625EFF">470 MB saved (−43.8%)</text>
+  <text x="396" y="273" text-anchor="middle" font-size="10.0" fill="#4A4459">−44% S3 scan wire · 1.59× faster scan</text>
+
+  <text x="506" y="264" font-size="14" font-weight="600" fill="#625EFF">…</text>
+
+  <!-- Right formula for 2.3 highlighted -->
+  <text x="530" y="256" font-family="IBM Plex Mono, monospace" font-size="10.8" font-weight="600" fill="#625EFF">offset(i) = i × 4,608 B</text>
+  <text x="530" y="274" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700" fill="#625EFF">604 MB total column</text>
+</svg>
